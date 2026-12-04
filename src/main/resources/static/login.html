@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - Weather Forecast</title>
+  <link rel="stylesheet" href="css/login.css">
+</head>
+<body>
+  <main class="login-container">
+    <section class="login-card">
+      <div class="brand">
+        <span class="brand-icon">&#9728;</span>
+        <p>Weather Forecast</p>
+      </div>
+      <h1>Welcome back</h1>
+      <p class="subtitle">Login to search and view weather</p>
+
+      <form id="loginForm">
+        <label for="username">Username</label>
+        <input id="username" name="username" type="text" placeholder="Enter username" autocomplete="username" required>
+
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" placeholder="Enter password" autocomplete="current-password" required>
+
+        <p id="loginMessage" class="login-message" aria-live="polite"></p>
+        <button type="submit">Login</button>
+      </form>
+
+      <div class="demo-login">
+        <strong>Demo credentials</strong>
+        <span>Username: <b>admin</b></span>
+        <span>Password: <b>admin123</b></span>
+      </div>
+    </section>
+  </main>
+  <script src="js/login.js"></script>
+</body>
+</html>
