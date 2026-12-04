@@ -4,7 +4,6 @@ import { Eye, EyeOff, Lock, Mail, Phone, ShieldCheck, User, X } from 'lucide-rea
 import api from '../services/api';
 import AnimatedWeatherBg from '../components/AnimatedWeatherBg.jsx';
 import WeatherIcon from '../components/WeatherIcon.jsx';
-import GoogleAuthButton from '../components/GoogleAuthButton.jsx';
 import { getPasswordStrength } from '../utils/weatherUtils';
 
 export default function Registration() {
@@ -114,7 +113,7 @@ export default function Registration() {
           <div className="auth-hero-metrics">
             <div><strong>MongoDB Sync</strong><span>Saved Cities &amp; History</span></div>
             <div><strong>°C / °F &amp; Dark UI</strong><span>Custom Preferences</span></div>
-            <div><strong>OAuth 2.0</strong><span>Google Sign-Up</span></div>
+            <div><strong>7-Day Charts</strong><span>Real Forecast API</span></div>
           </div>
         </aside>
 
@@ -269,10 +268,6 @@ export default function Registration() {
               {loading ? 'Creating account...' : 'Create Account'}
             </button>
           </form>
-
-          <div className="auth-divider"><span>or sign up with</span></div>
-
-          <GoogleAuthButton label="Sign up with Google" onError={(err) => { setMessageType('error'); setMessage(err); }} />
 
           <p className="auth-link">
             Already have an account? <Link to="/login">Login</Link>

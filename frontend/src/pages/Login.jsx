@@ -1,16 +1,14 @@
-import { useEffect, useState } from 'react';
-import { Link, useNavigate, useSearchParams } from 'react-router-dom';
+import { useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
 import { Eye, EyeOff, Lock, Mail, Sparkles, X } from 'lucide-react';
 import api from '../services/api';
 import AnimatedWeatherBg from '../components/AnimatedWeatherBg.jsx';
 import WeatherIcon from '../components/WeatherIcon.jsx';
-import GoogleAuthButton from '../components/GoogleAuthButton.jsx';
 
 const REMEMBERED_EMAIL_KEY = 'weatherpulse_remembered_email';
 
 export default function Login() {
   const navigate = useNavigate();
-  const [searchParams] = useSearchParams();
   const [form, setForm] = useState(() => ({
     email: localStorage.getItem(REMEMBERED_EMAIL_KEY) || '',
     password: ''
@@ -29,15 +27,6 @@ export default function Login() {
   const [resetMessage, setResetMessage] = useState('');
   const [resetType, setResetType] = useState('info');
   const [resetLoading, setResetLoading] = useState(false);
-
-  useEffect(() => {
-    const err = searchParams.get('error');
-    if (err === 'google_not_configured') {
-      setMessage('Google OAuth is not configured yet. Add GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET in backend/.env.');
-    } else if (err === 'google_auth_failed') {
-      setMessage('Google authentication was cancelled or could not be verified. Please try again.');
-    }
-  }, [searchParams]);
 
   const update = (event) => {
     setForm((current) => ({ ...current, [event.target.name]: event.target.value }));
@@ -238,10 +227,6 @@ export default function Login() {
               {loading ? 'Signing in...' : 'Sign In'}
             </button>
           </form>
-
-          <div className="auth-divider"><span>or continue with</span></div>
-
-          <GoogleAuthButton label="Sign in with Google" onError={setMessage} />
 
           <p className="auth-link">
             New to Weather Forecast? <Link to="/register">Create Account</Link>
